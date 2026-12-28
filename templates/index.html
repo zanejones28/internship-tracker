@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+    <header>
+        <div>
+            <h1>Internship Tracker</h1>
+            <p>Manage your internship applications</p>
+        </div>
+
+        <a href="{{ url_for('add') }}" class="button">
+            + Add Application
+        </a>
+    </header>
+
+    <div class="stats">
+        <div class="card">
+            <p>Total Applications</p>
+            <h2>{{ total }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Interviews</p>
+            <h2 class="blue">{{ interviews }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Offers</p>
+            <h2 class="green">{{ offers }}</h2>
+        </div>
+    </div>
+
+    <div class="panel">
+
+        <div class="toolbar">
+            <h3>Applications</h3>
+
+            <form method="GET">
+                <select name="status" onchange="this.form.submit()">
+                    <option value="">All Statuses</option>
+
+                    {% for status in statuses %}
+                    <option value="{{ status }}"
+                        {% if selected_status == status %}selected{% endif %}>
+                        {{ status }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </form>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Position</th>
+                        <th>Location</th>
+                        <th>Applied</th>
+                        <th>Status</th>
+                        <th>Deadline</th>
+                        <th>Interview</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for application in applications %}
+                    <tr>
+                        <td>
+                            {% if application.job_link %}
+                            <a href="{{ application.job_link }}"
+                               target="_blank" rel="noopener noreferrer">
+                                {{ application.company }}
+                            </a>
+                            {% else %}
+                                {{ application.company }}
+                            {% endif %}
+                        </td>
+
+                        <td>{{ application.position }}</td>
+                        <td>{{ application.location or '—' }}</td>
+                        <td>{{ application.application_date }}</td>
+
+                        <td>
+                            <span class="badge {{ application.status|lower }}">
+                                {{ application.status }}
+                            </span>
+                        </td>
+
+                        <td>{{ application.deadline or '—' }}</td>
+                        <td>{{ application.interview_date or '—' }}</td>
+
+                        <td>
+                            <div class="actions">
+                                <a href="{{ url_for('edit', id=application.id) }}">
+                                    Edit
+                                </a>
+
+                                <form method="POST"
+                                      action="{{ url_for('delete', id=application.id) }}"
+                                      onsubmit="return confirm('Delete this application?')">
+                                    <button type="submit" class="delete">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="8" class="empty">
+                            No applications found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

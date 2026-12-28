@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="form-container">
+
+    <a href="{{ url_for('index') }}">← Back to dashboard</a>
+
+    <h1>
+        {{ 'Edit' if application else 'Add' }} Application
+    </h1>
+
+    <form method="POST" class="application-form">
+
+        <label for="company">Company</label>
+        <input type="text" id="company" name="company"
+               value="{{ application.company if application else '' }}"
+               placeholder="Company name" required>
+
+        <label for="position">Position</label>
+        <input type="text" id="position" name="position"
+               value="{{ application.position if application else '' }}"
+               placeholder="Software Engineering Intern" required>
+
+        <label for="location">Location</label>
+        <input type="text" id="location" name="location"
+               value="{{ application.location if application else '' }}"
+               placeholder="Irvine, CA">
+
+        <label for="application_date">Application Date</label>
+        <input type="date" id="application_date" name="application_date"
+               value="{{ application.application_date if application else '' }}"
+               required>
+
+        <label for="status">Status</label>
+        <select id="status" name="status">
+            {% for status in statuses %}
+            <option value="{{ status }}"
+                {% if application and application.status == status %}
+                    selected
+                {% endif %}>
+                {{ status }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label for="deadline">Deadline</label>
+        <input type="date" id="deadline" name="deadline"
+               value="{{ application.deadline if application else '' }}">
+
+        <label for="interview_date">Interview Date</label>
+        <input type="date" id="interview_date" name="interview_date"
+               value="{{ application.interview_date if application else '' }}">
+
+        <label for="job_link">Job Link</label>
+        <input type="url" id="job_link" name="job_link"
+               value="{{ application.job_link if application else '' }}"
+               placeholder="https://example.com/jobs">
+
+        <button type="submit" class="button">
+            {{ 'Save Changes' if application else 'Add Application' }}
+        </button>
+
+    </form>
+
+</div>
+</body>
+</html>
